@@ -408,7 +408,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootstepScript
   footstepClips:
-  - {fileID: 8300000, guid: 76dd12af998852c48b2d12432cb1a1ab, type: 3}
+  - {fileID: 8300000, guid: c1dc8c7f02e93844ba9a1fd407e09d38, type: 3}
   minPitch: 0.9
   maxPitch: 1.1
   stepDistance: 1.5
