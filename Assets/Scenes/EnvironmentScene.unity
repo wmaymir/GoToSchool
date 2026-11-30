@@ -334,7 +334,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5161326492259046172, guid: 57e28d818d4458d4ca47b0dc8271bf0a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 15.23
+      value: 15.62
       objectReference: {fileID: 0}
     - target: {fileID: 5161326492259046172, guid: 57e28d818d4458d4ca47b0dc8271bf0a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1005,6 +1005,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PerformanceMonitor Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 916708454785382381, guid: f84db7d0ef9f2a24ca782514b1d56081, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3513028376276303823, guid: f84db7d0ef9f2a24ca782514b1d56081, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.14547
@@ -1534,7 +1538,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8186004961649305504, guid: 2a050fcc32458074b93370706f8a21d9, type: 3}
       propertyPath: m_Lightmapping
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1949,7 +1953,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8186004961649305504, guid: 2a050fcc32458074b93370706f8a21d9, type: 3}
       propertyPath: m_Lightmapping
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2220,7 +2224,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8186004961649305504, guid: 2a050fcc32458074b93370706f8a21d9, type: 3}
       propertyPath: m_Lightmapping
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2725,7 +2729,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8186004961649305504, guid: 2a050fcc32458074b93370706f8a21d9, type: 3}
       propertyPath: m_Lightmapping
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3073,7 +3077,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8186004961649305504, guid: 2a050fcc32458074b93370706f8a21d9, type: 3}
       propertyPath: m_Lightmapping
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3901,7 +3905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8186004961649305504, guid: 2a050fcc32458074b93370706f8a21d9, type: 3}
       propertyPath: m_Lightmapping
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4668,7 +4672,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8186004961649305504, guid: 2a050fcc32458074b93370706f8a21d9, type: 3}
       propertyPath: m_Lightmapping
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

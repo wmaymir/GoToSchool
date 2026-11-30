@@ -12,6 +12,8 @@ public class CallPlayerOptions : MonoBehaviour
     public InputActionReference customActionReference; // search "menu" in inspector if lost (left menu toggle)
     public AudioListener Listener;
 
+    private AudioSource audioSource;
+
     //all scipts can get this information for pausing, but not change it
     public bool optionsOn { get; private set; } = false;
     bool muted = false;
@@ -23,6 +25,8 @@ public class CallPlayerOptions : MonoBehaviour
         {
             Time.timeScale = 1;
         }
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
@@ -50,12 +54,14 @@ public class CallPlayerOptions : MonoBehaviour
         if (optionsOn)
         {
             Time.timeScale = 1;
+            audioSource.Play();
             PlayerOptionsCanvas.SetActive(false);
             optionsOn = false;
         }
         else
         {
             Time.timeScale = 0;
+            audioSource.Play();
             PlayerOptionsCanvas.SetActive(true);
             optionsOn = true;
         }
@@ -64,6 +70,7 @@ public class CallPlayerOptions : MonoBehaviour
     public void OnMuteButtonClicked()
     {
         //Debug.Log("Mute button was clicked.");
+
         if (!muted)
         {
             muted = true;
