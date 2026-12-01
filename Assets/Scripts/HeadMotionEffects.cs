@@ -28,7 +28,6 @@ public class HeadMotionEffects : MonoBehaviour
 
     private void Start()
     {
-        // Head gotta exist, duh
         if (head == null)
             head = transform;
 
@@ -61,9 +60,6 @@ public class HeadMotionEffects : MonoBehaviour
         if (dt <= 0f)
             return;
 
-
-        // You have no idea how long it took me to get the math right
-        // 3 years of computer science and math finally paying off :'D
         float linearVelocity =
             Vector3.Distance(head.position, previousPosition) / dt;
 
@@ -111,5 +107,3 @@ public class HeadMotionEffects : MonoBehaviour
             Destroy(runtimeProfile);
     }
 }
-
-// I HATE working with C# vro
