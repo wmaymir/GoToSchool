@@ -8,12 +8,14 @@ public class KeypadManager : MonoBehaviour
     [SerializeField] private string correctCode = "1234"; // The correct code to unlock
     private string enteredCode = ""; // The code entered by the user
     public UnityEvent CorrectCodeEntered; // Event triggered when the correct code is entered
+    public UnityEvent<string> UpdateEnteredCode;
 
     public void EnterDigit(int digit)
     {
         if (enteredCode.Length < correctCode.Length) // Limit the entered code length to the correct code length
         {
             enteredCode += digit; // Append the digit to the entered code
+            UpdateEnteredCode.Invoke(enteredCode); // Trigger the event to update the entered code display
             Debug.Log("Entered Code: " + enteredCode); // Log the current entered code
         }
     }
@@ -38,6 +40,7 @@ public class KeypadManager : MonoBehaviour
         if (enteredCode.Length > 0)
         {
             enteredCode = enteredCode.Substring(0, enteredCode.Length - 1); // Remove the last digit
+            UpdateEnteredCode.Invoke(enteredCode); // Trigger the event to update the entered code display
             Debug.Log("Entered Code: " + enteredCode); // Log the current entered code
         }
     }
