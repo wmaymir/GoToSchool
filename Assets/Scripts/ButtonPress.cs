@@ -19,10 +19,14 @@ public class ButtonPress : MonoBehaviour
     private Vector3 maxPressedPosition; // Maximum position of the button when fully pressed
     private bool isPressed = false; // State of the button
     private bool isBeingPressed = false; // State to check if the button is currently being pressed
+    private Material buttonMaterial; // Material of the button for visual feedback
+    private Color originalColor; // Original color of the button for visual feedback
 
     void Start()
     {
         initialPosition = transform.localPosition; // Store the initial position of the button
+        buttonMaterial = GetComponent<Renderer>().material; // Get the material of the button
+        originalColor = buttonMaterial.color; // Store the original color of the button
         //Debug.Log("Button initial position: " + initialPosition); // Log the initial position for debugging
 
         pressedPosition = (-transform.forward * pressDistance) + initialPosition; // Calculate the pressed position based on the facing direction and press distance
@@ -53,11 +57,13 @@ public class ButtonPress : MonoBehaviour
         {
             isPressed = true; // Update the state to pressed
             OnPressed.Invoke(buttonNumber); // Trigger the OnPressed event
+            buttonMaterial.color = Color.red; // Change the button color to green to indicate it is pressed
             Debug.Log("Button " + buttonNumber + " Pressed!"); // Log the button press event
         }
         else if (currentDistance < pressDistance && isPressed) // Check if the button is released
         {
             isPressed = false; // Update the state to released
+            buttonMaterial.color = originalColor; // Restore the original button color
             Debug.Log("Button " + buttonNumber + " Released!"); // Log the button release event
         }
 
@@ -71,16 +77,16 @@ public class ButtonPress : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.collider.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
+        if (other.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
 
         isBeingPressed = true; // Set the state to indicate the button is being pressed
     }
 
-    private void OnCollisionExit(Collision collision)
+    private void OnTriggerExit(Collider other)
     {
-        if (collision.collider.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
+        if (other.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
 
         isBeingPressed = false; // Set the state to indicate the button is no longer being pressed
     }
