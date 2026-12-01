@@ -71,16 +71,16 @@ public class ButtonPress : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.collider.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
+        if (other.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
 
         isBeingPressed = true; // Set the state to indicate the button is being pressed
     }
 
-    private void OnCollisionExit(Collision collision)
+    private void OnTriggerExit(Collider other)
     {
-        if (collision.collider.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
+        if (other.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
 
         isBeingPressed = false; // Set the state to indicate the button is no longer being pressed
     }
