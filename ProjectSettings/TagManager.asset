@@ -10,6 +10,7 @@ TagManager:
   - BlueBlock
   - RedBlock
   - Keypad
+  - Collectible
   layers:
   - Default
   - TransparentFX
