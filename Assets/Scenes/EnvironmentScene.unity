@@ -231,24 +231,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 333144359}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!1 &60855072 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6624772579439415223, guid: 8b8bd35b064f080449b62656e06e6af5, type: 3}
-  m_PrefabInstance: {fileID: 8905752930923413316}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &60855075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 60855072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 658ba4a6e54b4b64486b4043c11bc416, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CollectibleScript
-  collectibleNumber: 1
 --- !u!1001 &72900534
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5732,6 +5714,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4088056331557966359, guid: 8b8bd35b064f080449b62656e06e6af5, type: 3}
+      propertyPath: collectibleNumber
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5810834441287521549, guid: 8b8bd35b064f080449b62656e06e6af5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.27
@@ -5779,10 +5765,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6624772579439415223, guid: 8b8bd35b064f080449b62656e06e6af5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 60855075}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b8bd35b064f080449b62656e06e6af5, type: 3}
 --- !u!1001 &8956148791168631988
 PrefabInstance:
