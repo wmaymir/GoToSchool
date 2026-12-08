@@ -80,7 +80,14 @@ public class ButtonPress : MonoBehaviour
             transform.localPosition = Vector3.Lerp(transform.localPosition, initialPosition, moveSpeed * Time.deltaTime); // Smoothly move the button towards the pressed position
         }
 
-        pressTimer += Time.deltaTime; // Increment the press timer
+        if (isBeingPressed)
+        {
+            pressTimer += Time.deltaTime; // Increment the press timer
+        }
+        else
+        {
+            pressTimer = 0f; // Reset the press timer if the button is not pressed
+        }
     }
 
     private void OnCollisionEnter(Collision other)
