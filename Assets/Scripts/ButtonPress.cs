@@ -10,6 +10,7 @@ public class ButtonPress : MonoBehaviour
     [SerializeField] private float maxPressDistance = 0.5f; // Maximum distance the button can move
     [SerializeField] private float moveSpeed = 5f; // Speed at which the button moves when pressed
     [SerializeField] private int buttonNumber; // Number of the button for identification
+    [SerializeField] private Color pressedColor = Color.red;
 
     [Header("Events")]
     public UnityEvent<int> OnPressed; // Event triggered when the button is pressed
@@ -57,7 +58,7 @@ public class ButtonPress : MonoBehaviour
         {
             isPressed = true; // Update the state to pressed
             OnPressed.Invoke(buttonNumber); // Trigger the OnPressed event
-            buttonMaterial.color = Color.red; // Change the button color to green to indicate it is pressed
+            buttonMaterial.color = pressedColor; // Change the button color to the pressed color
             Debug.Log("Button " + buttonNumber + " Pressed!"); // Log the button press event
         }
         else if (currentDistance < pressDistance && isPressed) // Check if the button is released
