@@ -78,7 +78,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: ec55fe7bb8bd50343a9a00604515ef0e, type: 2}
     - target: {fileID: 919132149155446097, guid: 751b65f2c8a480c4ebcb3044a98351cd, type: 3}
       propertyPath: m_Name
-      value: SchoolSuppliesSingleModel
+      value: Collectible
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 751b65f2c8a480c4ebcb3044a98351cd, type: 3}
       propertyPath: m_TagString
@@ -94,6 +94,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 751b65f2c8a480c4ebcb3044a98351cd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2265617425935086203}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 751b65f2c8a480c4ebcb3044a98351cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4088056331557966359}
   m_SourcePrefab: {fileID: 100100000, guid: 751b65f2c8a480c4ebcb3044a98351cd, type: 3}
 --- !u!1 &6624772579439415223 stripped
 GameObject:
@@ -115,7 +118,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -143,3 +146,16 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4088056331557966359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6624772579439415223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 658ba4a6e54b4b64486b4043c11bc416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollectibleScript
+  collectibleNumber: -1
