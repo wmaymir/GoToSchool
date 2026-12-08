@@ -11,6 +11,7 @@ public class ButtonPress : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f; // Speed at which the button moves when pressed
     [SerializeField] private int buttonNumber; // Number of the button for identification
     [SerializeField] private Color pressedColor = Color.red;
+    [SerializeField] private float pressTime = 1; // Time in seconds the button stays pressed before returning to its original position
 
     [Header("Events")]
     public UnityEvent<int> OnPressed; // Event triggered when the button is pressed
@@ -22,6 +23,7 @@ public class ButtonPress : MonoBehaviour
     private bool isBeingPressed = false; // State to check if the button is currently being pressed
     private Material buttonMaterial; // Material of the button for visual feedback
     private Color originalColor; // Original color of the button for visual feedback
+    private float pressTimer = 0f; // Timer to track how long the button has been pressed
 
     void Start()
     {
@@ -54,11 +56,12 @@ public class ButtonPress : MonoBehaviour
     {
         float currentDistance = Vector3.Distance(transform.localPosition, initialPosition); // Calculate the current distance from the initial position
 
-        if (currentDistance >= pressDistance && !isPressed) // Check if the button is pressed
+        if (currentDistance >= pressDistance && !isPressed && pressTimer > pressTime) // Check if the button is pressed
         {
             isPressed = true; // Update the state to pressed
             OnPressed.Invoke(buttonNumber); // Trigger the OnPressed event
             buttonMaterial.color = pressedColor; // Change the button color to the pressed color
+            pressTimer = 0f; // Reset the press timer
             Debug.Log("Button " + buttonNumber + " Pressed!"); // Log the button press event
         }
         else if (currentDistance < pressDistance && isPressed) // Check if the button is released
@@ -76,20 +79,28 @@ public class ButtonPress : MonoBehaviour
         {
             transform.localPosition = Vector3.Lerp(transform.localPosition, initialPosition, moveSpeed * Time.deltaTime); // Smoothly move the button towards the pressed position
         }
+
+        pressTimer += Time.deltaTime; // Increment the press timer
     }
 
     private void OnCollisionEnter(Collision other)
     {
         if (other.collider.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
 
-        isBeingPressed = true; // Set the state to indicate the button is being pressed
+        if (!isBeingPressed && other.collider.CompareTag("Player")) // Check if the button is not already being pressed
+        {
+            isBeingPressed = true; // Set the state to indicate the button is being pressed
+        }
     }
 
     private void OnCollisionExit(Collision other)
     {
         if (other.collider.CompareTag("Keypad")) return; // Ignore collisions with objects tagged as "Keypad"
 
-        isBeingPressed = false; // Set the state to indicate the button is no longer being pressed
+        if (isBeingPressed && other.collider.CompareTag("Player"))
+        {
+            isBeingPressed = false; // Set the state to indicate the button is no longer being pressed
+        }
     }
 
     public int GetButtonNumber()
